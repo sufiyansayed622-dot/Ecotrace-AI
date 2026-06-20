@@ -1,0 +1,25 @@
+/* EcoTrace custom styles — supplements Tailwind CDN */
+* { -webkit-tap-highlight-color: transparent; }
+body { background-image: radial-gradient(circle at 50% -20%, rgba(16,185,129,0.08), transparent 40%); }
+
+.view { animation: fade .4s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.navbtn.active { color: #34d399; }
+.navbtn.active span:first-child { transform: scale(1.15); transition: transform .2s; }
+
+/* action card done state */
+.action-card.done { opacity: .55; }
+.action-card.done .action-text { text-decoration: line-through; }
+
+/* count-up pop */
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.25); color:#fff; } 100% { transform: scale(1); } }
+.pop { animation: pop .45s ease; }
+
+/* badge unlocked shimmer */
+.badge.unlocked { filter: none; }
+.badge.locked { filter: grayscale(1); opacity: .35; }
+
+/* nicer scrollbar */
+textarea::-webkit-scrollbar { width: 6px; }
+textarea::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 9px; }

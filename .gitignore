@@ -1,0 +1,13 @@
+# Secrets — never commit the real API key
+public/config.js
+
+# Firebase
+.firebase/
+firebase-debug.log
+*-debug.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+node_modules/
+.vscode/
