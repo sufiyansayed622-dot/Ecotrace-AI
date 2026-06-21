@@ -120,3 +120,6 @@ Return JSON only.`;
 
   return { getKey, parseLifestyle, generateActions, generateInsight };
 })();
+
+// Allow unit tests (Node/Vitest) to import the API layer. Harmless in the browser.
+if (typeof module !== 'undefined' && module.exports) module.exports = window.Gemini;

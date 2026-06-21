@@ -66,3 +66,6 @@ window.ECO = {
     { at: 500, name: 'Planet Guardian', icon: '🌍' },
   ],
 };
+
+// Allow unit tests (Node/Vitest) to import the dataset. Harmless in the browser.
+if (typeof module !== 'undefined' && module.exports) module.exports = window.ECO;

@@ -43,8 +43,12 @@ window.App = (function () {
   function show(view) {
     document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
     document.getElementById('view-' + view).classList.remove('hidden');
-    document.querySelectorAll('.navbtn').forEach(b =>
-      b.classList.toggle('active', b.dataset.view === view));
+    document.querySelectorAll('.navbtn').forEach(b => {
+      const current = b.dataset.view === view;
+      b.classList.toggle('active', current);
+      if (current) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
     if (view === 'dashboard') renderDashboard();
     if (view === 'actions') renderActions();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -97,7 +101,9 @@ window.App = (function () {
   function setLoading(b) {
     document.getElementById('estimateSpinner').classList.toggle('hidden', !b);
     document.getElementById('estimateBtnText').textContent = b ? 'Analyzing your lifestyle…' : 'Estimate my footprint →';
-    document.getElementById('estimateBtn').disabled = b;
+    const btn = document.getElementById('estimateBtn');
+    btn.disabled = b;
+    btn.setAttribute('aria-busy', b ? 'true' : 'false');
   }
 
   // keyword heuristic — no API needed
@@ -257,12 +263,12 @@ window.App = (function () {
 
     document.getElementById('actionsList').innerHTML = (state.actions || []).map(a => `
       <div class="action-card ${a.done ? 'done' : ''} bg-white/5 border border-white/10 rounded-2xl p-4 flex items-center gap-3">
-        <div class="text-3xl">${a.icon}</div>
+        <div class="text-3xl" aria-hidden="true">${a.icon}</div>
         <div class="flex-1">
           <p class="action-text text-sm font-medium leading-snug">${a.text}</p>
-          <p class="text-xs text-eco-400 mt-1">saves ~${a.saving} kg CO₂</p>
+          <p class="text-xs text-eco-300 mt-1">saves ~${a.saving} kg CO₂</p>
         </div>
-        <button onclick="App.toggleAction('${a.id}')" class="shrink-0 h-9 w-9 rounded-full border-2 ${a.done ? 'bg-eco-500 border-eco-500 text-ink-900' : 'border-white/20 text-transparent hover:border-eco-400'} font-bold transition">✓</button>
+        <button onclick="App.toggleAction('${a.id}')" role="switch" aria-pressed="${a.done ? 'true' : 'false'}" aria-label="Mark complete: ${a.text.replace(/"/g, '&quot;')}" class="shrink-0 h-9 w-9 rounded-full border-2 ${a.done ? 'bg-eco-500 border-eco-500 text-ink-900' : 'border-white/20 text-transparent hover:border-eco-400'} font-bold transition"><span aria-hidden="true">✓</span></button>
       </div>`).join('');
 
     renderBadges();
@@ -309,7 +315,7 @@ window.App = (function () {
   // ---------- 4. INSIGHTS (Personalized) ----------
   async function refreshInsight() {
     const box = document.getElementById('insightBox');
-    box.innerHTML = `<div class="animate-pulse text-slate-500">Generating your personalized insight…</div>`;
+    box.innerHTML = `<div class="animate-pulse text-slate-400">Generating your personalized insight…</div>`;
     let ins;
     try {
       ins = await Gemini.generateInsight(state.profile, state.saved || 0, state.streak || 0, state.actionsDone || 0);
@@ -354,5 +360,12 @@ window.App = (function () {
   // key modal: show once if no key at all and user tries nothing — we keep it optional (fallback works)
   document.addEventListener('DOMContentLoaded', init);
 
-  return { estimate, usePreset, toggleAction, refreshInsight, reset, saveKey, show };
+  return {
+    estimate, usePreset, toggleAction, refreshInsight, reset, saveKey, show,
+    // exposed for unit testing (pure helpers, no DOM):
+    localEstimate, totalKg,
+  };
 })();
+
+// Allow unit tests (Node/Vitest) to import the controller's pure helpers.
+if (typeof module !== 'undefined' && module.exports) module.exports = window.App;

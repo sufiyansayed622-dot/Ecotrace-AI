@@ -11,3 +11,6 @@ firebase-debug.log
 Thumbs.db
 node_modules/
 .vscode/
+
+# Test tooling
+coverage/

@@ -55,6 +55,23 @@ npx serve public        # or: python -m http.server -d public
 
 > The app also runs **without** a key — it falls back to a transparent keyword-based estimate.
 
+## Testing
+
+Unit tests (Vitest + jsdom) cover the pure carbon logic, the emission dataset, and the Gemini API layer (key resolution + fetch handling, with `fetch` mocked).
+
+```bash
+npm install
+npm test              # run the suite once
+npm run test:watch    # watch mode
+npm run test:coverage # coverage report (public/*.js)
+```
+
+Tests live in [`tests/`](tests/). The runtime stays build-free — the browser loads the same `public/*.js` files via `<script>` tags; the tests import them through small, additive CommonJS export guards.
+
+## Accessibility
+
+The UI targets WCAG 2.1 AA: a skip link, semantic landmarks, labelled form controls, `aria-label`/`aria-pressed` on icon-only buttons, `role="img"` text alternatives for the charts, `aria-live` regions for async AI content, AA-contrast text on the dark theme, a focus-visible keyboard ring, and `prefers-reduced-motion` support.
+
 ## Deploy
 
 Any static host works — the app is just the `public/` folder.

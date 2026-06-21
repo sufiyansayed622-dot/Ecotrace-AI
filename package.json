@@ -1,0 +1,16 @@
+{
+  "name": "ecotrace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EcoTrace — AI carbon coach. Static site (no build); Vitest for unit tests.",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.8",
+    "jsdom": "^25.0.1",
+    "vitest": "^2.1.8"
+  }
+}
