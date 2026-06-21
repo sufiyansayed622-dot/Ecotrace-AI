@@ -19,8 +19,8 @@ So I flipped it. EcoTrace turns a one-off calculator into a **daily habit loop**
 
 Built with: Google Gemini 2.5 Flash · vanilla JS · Tailwind · Chart.js · Firebase Hosting — a zero-build app that loads instantly.
 
-🔗 Live: <YOUR_FIREBASE_URL>
-💻 Code: <YOUR_GITHUB_URL>
+🔗 Live: https://ecotrace-ai.netlify.app/
+💻 Code: https://github.com/sufiyansayed622-dot/Ecotrace-AI
 
 Vibe-coded from intent to working product. This is what "Build with AI" feels like in 2026. 🌱
 

@@ -2,7 +2,8 @@
 
 > Understand, track, and reduce your carbon footprint through simple daily actions and personalized AI insights.
 
-**Live demo:** _add your Firebase URL here_
+**🔗 Live demo:** https://ecotrace-ai.netlify.app/
+**💻 Source:** https://github.com/sufiyansayed622-dot/Ecotrace-AI
 **Built for:** PromptWars by Google for Developers × Hack2skill — _Build with AI 2026_
 
 ---
@@ -36,13 +37,13 @@ Gamification — a CO₂-saved counter, daily streaks 🔥, and badges — keeps
 - **Frontend:** Vanilla JS + Tailwind (CDN) + Chart.js — no bundler, no framework lock-in
 - **AI:** Google **Gemini 2.5 Flash** via the Generative Language REST API, using structured JSON output (`responseSchema`)
 - **Storage:** Browser `localStorage` (no backend, fully private)
-- **Hosting:** Firebase Hosting
+- **Hosting:** Netlify (static, zero-build deploy)
 
 ## Run locally
 
 ```bash
 # 1. Clone
-git clone <your-repo-url> && cd ecotrace
+git clone https://github.com/sufiyansayed622-dot/Ecotrace-AI.git && cd Ecotrace-AI
 
 # 2. Add your Gemini key (free: https://aistudio.google.com/apikey)
 cp public/config.example.js public/config.js
@@ -54,14 +55,12 @@ npx serve public        # or: python -m http.server -d public
 
 > The app also runs **without** a key — it falls back to a transparent keyword-based estimate.
 
-## Deploy (Firebase Hosting)
+## Deploy
 
-```bash
-npm i -g firebase-tools
-firebase login
-firebase use --add        # select your project
-firebase deploy
-```
+Any static host works — the app is just the `public/` folder.
+
+- **Netlify (used here):** drag the `public/` folder onto https://app.netlify.com/drop, or `netlify deploy --dir=public --prod`.
+- **Firebase Hosting:** `firebase init hosting` (public dir = `public`) then `firebase deploy`.
 
 ## Security note
 
